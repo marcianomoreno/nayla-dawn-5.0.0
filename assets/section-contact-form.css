@@ -41,3 +41,16 @@
 .grecaptcha-badge {
   visibility: hidden;
 }
+
+.contact__source:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.6rem;
+  margin-bottom: 2rem;
+}
+
+.contact__source span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
