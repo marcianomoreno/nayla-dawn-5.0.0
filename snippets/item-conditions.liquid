@@ -1,0 +1,32 @@
+{% comment %}
+  Returns the special conditions of one item, such as "Demo, Sobre pedido".
+  Returns nothing for a normal item.
+
+  Accepts:
+  - product: {Object} Product
+  - variant: {Object} Variant
+
+  Usage:
+  {% render 'item-conditions', product: product, variant: variant %}
+{% endcomment %}
+{%- liquid
+  assign separator = ''
+  if product.tags contains 'demo'
+    echo 'Demo'
+    assign separator = ', '
+  endif
+  if product.tags contains 'b-stock'
+    echo separator
+    echo 'B-Stock'
+    assign separator = ', '
+  endif
+  if product.tags contains 'pre-owned'
+    echo separator
+    echo 'Dueño previo'
+    assign separator = ', '
+  endif
+  if variant.metafields.my_fields.on_order.value == true
+    echo separator
+    echo 'Sobre pedido'
+  endif
+-%}

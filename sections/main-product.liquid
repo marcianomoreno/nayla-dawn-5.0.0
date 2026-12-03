@@ -249,7 +249,7 @@
                 {% render 'icon-accordion', icon: 'stopwatch' %}
                 <strong>Disponible sobre pedido</strong>
               </div>
-              <div>Este artículo se encuentra disponible sobre pedido y requiere tiempo adicional de entrega por parte del fabricante. <a href="/pages/contacto">Contáctanos</a> para mayor información.</div>
+              <div>Este artículo se encuentra disponible sobre pedido, requiere confirmación de existencias y tiempo adicional de suministro por parte del fabricante previo a la entrega o envío al cliente. <a href="/pages/contacto">Contáctanos</a> para mayor información.</div>
             </div>
             {% else %}
               <div id="variant_on_order-{{ section.id }}" {{ block.shopify_attributes }} class="product__on-order"></div>
@@ -437,12 +437,21 @@
                 </div>
 
                 {%- form 'product', product, id: product_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                  {%- capture conditions_input -%}{%- render 'item-conditions-input', product: product -%}{%- endcapture -%}
+                  {%- liquid
+                    assign conditions_input = conditions_input | strip
+                    assign show_dynamic_checkout = block.settings.show_dynamic_checkout
+                    if conditions_input != blank
+                      assign show_dynamic_checkout = false
+                    endif
+                  -%}
+                  {{ conditions_input }}
                   <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" disabled>
                   <div class="product-form__buttons">
                     <button
                       type="submit"
                       name="add"
-                      class="product-form__submit button button--full-width {% if block.settings.show_dynamic_checkout and product.selling_plan_groups == empty %}button--secondary{% else %}button--primary{% endif %}"
+                      class="product-form__submit button button--full-width {% if show_dynamic_checkout and product.selling_plan_groups == empty %}button--secondary{% else %}button--primary{% endif %}"
                     {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}
                     >
                         <span>
@@ -458,7 +467,7 @@
                           </svg>
                         </div>
                     </button>
-                    {%- if block.settings.show_dynamic_checkout -%}
+                    {%- if show_dynamic_checkout -%}
                       {{ form | payment_button }}
                     {%- endif -%}
                   </div>

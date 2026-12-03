@@ -1,0 +1,14 @@
+{% comment %}
+  Returns "true" when the cart has at least one item with special conditions.
+
+  Usage:
+  {% render 'cart-has-conditions' %}
+{% endcomment %}
+{%- for item in cart.items -%}
+  {%- capture conditions -%}{%- render 'item-conditions', product: item.product, variant: item.variant -%}{%- endcapture -%}
+  {%- assign conditions = conditions | strip -%}
+  {%- if conditions != blank -%}
+    {{- 'true' -}}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}

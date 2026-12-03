@@ -78,6 +78,11 @@
   text-align: center;
 }
 
+/* The terms must be accepted in the cart first */
+#cart-notification:has([data-cart-conditions]) #cart-notification-form {
+  display: none;
+}
+
 .cart-notification__links > * {
   margin-top: 1rem;
 }

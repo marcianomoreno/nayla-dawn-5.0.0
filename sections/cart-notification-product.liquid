@@ -1,6 +1,9 @@
+{%- capture has_conditions -%}{%- render 'cart-has-conditions' -%}{%- endcapture -%}
+{%- assign has_conditions = has_conditions | strip -%}
 {%- if cart != empty -%}
   {%- for item in cart.items -%}
     <div id="cart-notification-product-{{ item.key }}" class="cart-item">
+      {%- if has_conditions == 'true' -%}<span data-cart-conditions hidden></span>{%- endif -%}
       {%- if item.image -%}
         <div class="cart-notification-product__image global-media-settings">
           <img

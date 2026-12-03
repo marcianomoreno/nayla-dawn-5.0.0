@@ -810,6 +810,12 @@ class VariantSelects extends HTMLElement {
       const input = productForm.querySelector('input[name="id"]');
       input.value = this.currentVariant.id;
       input.dispatchEvent(new Event('change', { bubbles: true }));
+
+      const conditionsInput = productForm.querySelector('[data-conditions]');
+      if (!conditionsInput) return;
+      const conditions = JSON.parse(conditionsInput.dataset.conditions)[this.currentVariant.id] || '';
+      conditionsInput.value = conditions;
+      conditionsInput.disabled = !conditions;
     });
   }
 

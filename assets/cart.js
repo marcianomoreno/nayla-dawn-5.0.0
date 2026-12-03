@@ -31,7 +31,7 @@ class CartItems extends HTMLElement {
   }
 
   getSectionsToRender() {
-    return [
+    const sections = [
       {
         id: 'main-cart-items',
         section: document.getElementById('main-cart-items').dataset.id,
@@ -53,6 +53,16 @@ class CartItems extends HTMLElement {
         selector: '.js-contents',
       }
     ];
+
+    if (document.querySelector('.js-cart-conditions')) {
+      sections.unshift({
+        id: 'main-cart-footer',
+        section: document.getElementById('main-cart-footer').dataset.id,
+        selector: '.js-cart-conditions',
+      });
+    }
+
+    return sections;
   }
 
   updateQuantity(line, quantity, name) {
