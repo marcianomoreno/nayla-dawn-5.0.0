@@ -108,8 +108,9 @@
     const storageKey = 'contact-source-page';
 
     // Storage can be blocked by the browser. The form must still work.
+    // Returns an empty string when nothing is saved, or null when storage is blocked.
     function load() {
-      try { return sessionStorage.getItem(storageKey) || ''; } catch (error) { return ''; }
+      try { return sessionStorage.getItem(storageKey) || ''; } catch (error) { return null; }
     }
 
     function save(value) {
@@ -158,6 +159,12 @@
     removeButton.addEventListener('click', function () {
       hide();
       document.getElementById('ContactForm-body').focus();
+    });
+
+    // The Back button can restore this page without running the script again.
+    // If the page was sent or removed since then, forget it here too.
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted && load() === '') hide();
     });
 
     const source = box.dataset.posted === 'true' ? '' : findSource();
