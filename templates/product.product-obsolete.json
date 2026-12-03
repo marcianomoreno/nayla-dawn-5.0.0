@@ -66,7 +66,7 @@
         "d92e0146-1370-40ba-b431-f015d9510b7b": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{% if product.tags contains 'product-obsolete' %}\n<div style=\"background-color:lightgrey; padding-left: 5px; padding-right:5px;\">\n<h2>Producto descontinuado<\/h2>\n<p>Este producto ya no se encuentra disponible en venta. Hemos mantenido la página como referencia histórica. <a href=\"\/pages\/contacto\">Contáctanos<\/a> en caso de dudas.<p\/>\n<\/div>\n{% endif %}"
+            "custom_liquid": "{% if product.tags contains 'product-obsolete' %}\n<div class=\"product__notice product__notice--obsolete\">\n<div class=\"product__notice-title\">{% render 'icon-notice', icon: 'obsolete' %}<h2>Producto descontinuado<\/h2><\/div>\n<p>Este producto ya no se encuentra disponible en venta. Hemos mantenido la página como referencia histórica. <a href=\"\/pages\/contacto\">Contáctanos<\/a> en caso de dudas.<\/p>\n<\/div>\n{% endif %}"
           }
         },
         "description": {
