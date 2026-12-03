@@ -189,6 +189,33 @@ cart-items {
   display: block;
 }
 
+.cart__conditions {
+  background-color: #fdefd8;
+  border: 0.1rem solid #e5b873;
+  border-radius: 0.8rem;
+  margin-bottom: 1.6rem;
+  padding: 1em;
+  text-align: left;
+}
+
+.cart__conditions p {
+  margin: 0 0 1rem;
+}
+
+.cart__conditions-label {
+  align-items: flex-start;
+  cursor: pointer;
+  display: flex;
+  gap: 1rem;
+}
+
+.cart__conditions-label input {
+  flex-shrink: 0;
+  height: 2rem;
+  margin: 0.4rem 0 0;
+  width: 2rem;
+}
+
 .cart__checkout-button {
   max-width: 36rem;
 }

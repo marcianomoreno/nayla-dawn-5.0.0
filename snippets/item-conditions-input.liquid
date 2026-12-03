@@ -1,0 +1,29 @@
+{% comment %}
+  Renders the hidden field that adds the conditions of an item to the cart.
+  Returns nothing when no variant of the product has a condition.
+
+  Accepts:
+  - product: {Object} Product
+
+  Usage:
+  {% render 'item-conditions-input', product: product %}
+{% endcomment %}
+{%- liquid
+  assign selected_variant = product.selected_or_first_available_variant
+  assign selected_conditions = ''
+  assign separator = ''
+-%}
+{%- capture conditions_by_variant -%}
+  {%- for variant in product.variants -%}
+    {%- capture conditions -%}{%- render 'item-conditions', product: product, variant: variant -%}{%- endcapture -%}
+    {%- assign conditions = conditions | strip -%}
+    {%- if conditions != blank -%}
+      {{- separator -}}"{{ variant.id }}":{{ conditions | json }}
+      {%- assign separator = ',' -%}
+      {%- if variant.id == selected_variant.id -%}{%- assign selected_conditions = conditions -%}{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if conditions_by_variant != blank -%}
+  <input type="hidden" name="properties[Condición]" value="{{ selected_conditions | escape }}" data-conditions="{ {{ conditions_by_variant | escape }} }"{% if selected_conditions == blank %} disabled{% endif %}>
+{%- endif -%}

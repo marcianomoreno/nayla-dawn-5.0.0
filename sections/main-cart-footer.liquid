@@ -3,6 +3,12 @@
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
 
+{%- capture has_conditions -%}{%- render 'cart-has-conditions' -%}{%- endcapture -%}
+{%- liquid
+  assign has_conditions = has_conditions | strip
+  assign terms_attribute = 'Acepta términos de artículos especiales'
+-%}
+
 <div class="page-width{% if cart == empty %} is-empty{% endif %}" id="main-cart-footer" data-id="{{ section.id }}">
   <div>
     <div class="cart__footer">
@@ -50,11 +56,24 @@
                     {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
                   {%- endif -%}
                 </small>
+
+                {%- if has_conditions == 'true' -%}
+                  <div class="cart__conditions">
+                    <p>Este pedido tiene artículos sobre pedido, demo, b-stock o dueño previo que están sujetos a <a href="/policies/terms-of-service" target="_blank" rel="noopener">términos y condiciones</a>.</p>
+                    <input type="hidden" name="attributes[{{ terms_attribute }}]" value="" form="cart">
+                    <label class="cart__conditions-label" for="CartConditions">
+                      <input type="checkbox" id="CartConditions" name="attributes[{{ terms_attribute }}]" value="Sí" form="cart" autocomplete="off" required oninvalid="this.setCustomValidity('Seleccione esta casilla para ratificar su acuerdo con nuestros términos y condiciones y proceder con la compra.')" onchange="this.setCustomValidity('')">
+                      <span>He leído y acepto los términos y condiciones.</span>
+                    </label>
+                  </div>
+                {%- elsif cart.attributes[terms_attribute] != blank -%}
+                  <input type="hidden" name="attributes[{{ terms_attribute }}]" value="" form="cart">
+                {%- endif -%}
               </div>
             {%- else -%}
               <div class="cart__ctas" {{ block.shopify_attributes }}>
                 <noscript>
-                  <button type="submit" class="cart__update-button button button--secondary" form="cart">
+                  <button type="submit" class="cart__update-button button button--secondary" form="cart" formnovalidate>
                     {{ 'sections.cart.update' | t }}
                   </button>
                 </noscript>
@@ -64,7 +83,7 @@
                 </button>
               </div>
 
-              {%- if additional_checkout_buttons -%}
+              {%- if additional_checkout_buttons and has_conditions != 'true' -%}
                 <div class="cart__dynamic-checkout-buttons additional-checkout-buttons">
                   {{ content_for_additional_checkout_buttons }}
                 </div>
