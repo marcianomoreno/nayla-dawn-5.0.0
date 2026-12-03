@@ -198,6 +198,11 @@ cart-items {
   text-align: left;
 }
 
+/* The terms must be accepted before checkout */
+#main-cart-footer:has(.cart__conditions) .cart__dynamic-checkout-buttons {
+  display: none;
+}
+
 .cart__conditions p {
   margin: 0 0 1rem;
 }
