@@ -71,6 +71,11 @@
         <input type="tel" id="ContactForm-phone" class="field__input" autocomplete="tel" name="contact[{{ 'templates.contact.form.phone' | t }}]" pattern="[0-9\-]*" value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}" placeholder="{{ 'templates.contact.form.phone' | t }}">
         <label class="field__label" for="ContactForm-phone">{{ 'templates.contact.form.phone' | t }}</label>
       </div>
+      <div id="ContactForm-source" class="contact__source" data-posted="{{ form.posted_successfully? | default: false }}" hidden>
+        <span>Página de origen: <a id="ContactForm-source-link" target="_blank" rel="noopener"></a></span>
+        <button type="button" class="link" id="ContactForm-source-remove" aria-label="Borrar página de origen">Borrar</button>
+        <input type="hidden" id="ContactForm-source-input" name="contact[Página de origen]" disabled>
+      </div>
       <div class="field">
         <textarea
           rows="10"
@@ -91,6 +96,85 @@
     {%- endform -%}
   </div>
 </div>
+
+<script>
+  (function () {
+    const box = document.getElementById('ContactForm-source');
+    if (!box) return;
+
+    const link = document.getElementById('ContactForm-source-link');
+    const input = document.getElementById('ContactForm-source-input');
+    const removeButton = document.getElementById('ContactForm-source-remove');
+    const storageKey = 'contact-source-page';
+
+    // Storage can be blocked by the browser. The form must still work.
+    function load() {
+      try { return sessionStorage.getItem(storageKey) || ''; } catch (error) { return ''; }
+    }
+
+    function save(value) {
+      try {
+        if (value) sessionStorage.setItem(storageKey, value);
+        else sessionStorage.removeItem(storageKey);
+      } catch (error) {}
+    }
+
+    function parse(value) {
+      try { return new URL(value); } catch (error) { return null; }
+    }
+
+    // Pages shown while the form is being sent or after an error.
+    function isContactPage(url) {
+      return url.pathname === window.location.pathname
+        || /(^|\/)(contact|pages\/contacto|challenge)\/?$/.test(url.pathname);
+    }
+
+    // Returns a link that is safe to send, or an empty string.
+    function clean(value) {
+      const url = parse(value);
+      if (!url || url.origin !== window.location.origin || isContactPage(url)) return '';
+      if (/(^|\/)(account|checkouts?|orders|customer_authentication)(\/|$)/.test(url.pathname)) return '';
+
+      const variant = url.searchParams.get('variant');
+      return url.origin + url.pathname + (/^\d+$/.test(variant || '') ? `?variant=${variant}` : '');
+    }
+
+    function findSource() {
+      const referrer = parse(document.referrer);
+      const navigation = performance.getEntriesByType('navigation')[0];
+      const isReturning = navigation && (navigation.type === 'reload' || navigation.type === 'back_forward');
+      const cameFromForm = referrer && referrer.origin === window.location.origin && isContactPage(referrer);
+
+      return clean(isReturning || cameFromForm ? load() : document.referrer);
+    }
+
+    function hide() {
+      box.hidden = true;
+      input.disabled = true;
+      input.value = '';
+      save('');
+    }
+
+    removeButton.addEventListener('click', function () {
+      hide();
+      document.getElementById('ContactForm-body').focus();
+    });
+
+    const source = box.dataset.posted === 'true' ? '' : findSource();
+    if (!source) {
+      hide();
+      return;
+    }
+
+    const url = new URL(source);
+    link.href = source;
+    link.textContent = url.pathname + url.search;
+    input.value = source;
+    input.disabled = false;
+    box.hidden = false;
+    save(source);
+  })();
+</script>
 
 {% schema %}
 {
