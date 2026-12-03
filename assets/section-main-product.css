@@ -304,8 +304,6 @@ fieldset.product-form__input .form__label {
 
 .product__on-order {
   background-color: #fdefd8;
-  border-radius: 0.8rem; /* 8px: this theme sets 1rem to 10px */
-  padding: 1em;
 }
 
 .product__on-order-title {
@@ -319,6 +317,57 @@ fieldset.product-form__input .form__label {
   flex-shrink: 0;
   height: 2rem;
   width: 2rem;
+}
+
+/* Product notices */
+
+.product__on-order,
+.product__notice {
+  border: 0.1rem solid;
+  border-radius: 0.8rem; /* 8px: this theme sets 1rem to 10px */
+  padding: 1em;
+}
+
+.product__notice-title {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.product__notice-title h2,
+.product__notice > *:last-child {
+  margin: 0;
+}
+
+.product__notice-title .icon {
+  flex-shrink: 0;
+  height: 2.4rem;
+  width: 2.4rem;
+}
+
+.product__on-order {
+  border-color: #e5b873;
+}
+
+.product__notice--b-stock {
+  background-color: #ddf3f5;
+  border-color: #8fc7cd;
+}
+
+.product__notice--demo {
+  background-color: #e4e7ec;
+  border-color: #b3bac6;
+}
+
+.product__notice--obsolete {
+  background-color: #eadcf2;
+  border-color: #b897cf;
+}
+
+.product__notice--pre-owned {
+  background-color: #eaeffb;
+  border-color: #a9b8e0;
 }
 
 .product__text {
